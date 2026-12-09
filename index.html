@@ -88,6 +88,7 @@ let f='all';
 const HX=['#9aa0a6','#e4572e','#2667ff','#0b8f84','#8e44ad','#c27c0e','#16181d'],BX=[[35.6,139.655],[35.742,139.82]];
 const map=L.map('map',{zoomSnap:.5,scrollWheelZoom:false}).fitBounds(BX);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+L.control.scale({metric:true,imperial:false,maxWidth:140}).addTo(map);
 const layer=L.layerGroup().addTo(map);
 const mro=new ResizeObserver(()=>map.invalidateSize());mro.observe(document.getElementById('map'));
 const tip=p=>`<b>${esc(p[0])}</b><span class="tm">${esc(DN[p[3]])} · ${esc(p[1])} · ${esc(p[2])}</span>${p[6]?`<span>${esc(p[6])}</span>`:''}${p[7]?`<span${p[3]==6?'':' class="tw"'}>${esc(p[7])}</span>`:''}${p[9]?`<a href="${AG}${esc(p[9])}${AQ}" target="_blank" rel="noopener">아고다에서 보기 →</a>`:''}`;
